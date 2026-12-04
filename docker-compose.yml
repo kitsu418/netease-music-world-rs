@@ -1,0 +1,17 @@
+services:
+  netease-music-world:
+    build: .
+    container_name: netease-music-world-rs
+    restart: unless-stopped
+    environment:
+      # Required: Discord Bot Token (no channel or user IDs needed)
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN:?Please set DISCORD_BOT_TOKEN}
+      # Recommended: dedicated high-entropy passphrase for AES-256-GCM local encryption
+      # If omitted, derives a key from DISCORD_BOT_TOKEN (still encrypted at rest, but rotating the token requires re-login)
+      STORAGE_ENCRYPTION_KEY: ${STORAGE_ENCRYPTION_KEY:-}
+      # Optional: scheduled check interval in hours (default: 8)
+      UNLOCK_INTERVAL_HOURS: ${UNLOCK_INTERVAL_HOURS:-8}
+      # Optional: set to true to restrict interactions to the Bot Application Owner (default: false for multi-server support)
+      DISCORD_OWNER_ONLY: ${DISCORD_OWNER_ONLY:-false}
+    volumes:
+      - ./data:/app/data

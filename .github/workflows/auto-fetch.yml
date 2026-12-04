@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 */8 * * *"
   workflow_dispatch:
+    inputs:
+      wait_minutes:
+        description: "Minutes to keep Discord bot online if MUSIC_U needs renewal"
+        required: false
+        default: "45"
 
 permissions:
   contents: read
@@ -11,8 +16,15 @@ permissions:
 jobs:
   run-client:
     runs-on: ubuntu-latest
+    timeout-minutes: 70
     env:
       MUSIC_U: ${{ secrets.MUSIC_U }}
+      NCM_ACCOUNTS_JSON: ${{ secrets.NCM_ACCOUNTS_JSON }}
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      GH_PAT: ${{ secrets.GH_PAT }}
+      STORAGE_ENCRYPTION_KEY: ${{ secrets.STORAGE_ENCRYPTION_KEY }}
+      DISCORD_OWNER_ONLY: ${{ vars.DISCORD_OWNER_ONLY || 'false' }}
+      DISCORD_WAIT_MINUTES: ${{ github.event.inputs.wait_minutes || vars.DISCORD_WAIT_MINUTES || '45' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,8 +37,8 @@ jobs:
 
       - name: Run client
         run: |
-          if [ -z "$MUSIC_U" ]; then
-            echo "MUSIC_U secret is not configured" >&2
+          if [ -z "$MUSIC_U" ] && [ -z "$NCM_ACCOUNTS_JSON" ] && [ -z "$DISCORD_BOT_TOKEN" ]; then
+            echo "Configure MUSIC_U or DISCORD_BOT_TOKEN in repository secrets" >&2
             exit 1
           fi
-          cargo run --release -- --music-u="$MUSIC_U"
+          cargo run --release -- once

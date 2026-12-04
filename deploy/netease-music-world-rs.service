@@ -1,0 +1,15 @@
+[Unit]
+Description=NetEase Music World RS (Multi-Server Discord Bot Daemon)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/netease-music-world-rs
+EnvironmentFile=/opt/netease-music-world-rs/.env
+ExecStart=/opt/netease-music-world-rs/netease-music-world-rs daemon --data-dir /opt/netease-music-world-rs/data
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

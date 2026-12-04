@@ -4,7 +4,24 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+aes = "0.8"
+aes-gcm = "0.10"
 anyhow = "1.0"
+base64 = "0.22"
+cbc = { version = "0.1", features = ["block-padding"] }
+chrono = { version = "0.4", features = ["serde"] }
 clap = { version = "4.5", features = ["derive", "env"] }
-reqwest = { version = "0.12", features = ["json", "gzip"] }
-tokio = { version = "1.39", features = ["macros", "rt-multi-thread"] }
+crypto_box = { version = "0.9", features = ["seal", "std"] }
+hkdf = "0.12"
+num-bigint = "0.4"
+png = "0.17"
+qrcode = { version = "0.14", default-features = false }
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "gzip", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serenity = { version = "0.12", default-features = false, features = ["client", "gateway", "rustls_backend", "model", "cache", "http"] }
+sha2 = "0.10"
+tokio = { version = "1.40", features = ["macros", "rt-multi-thread", "time", "signal", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
